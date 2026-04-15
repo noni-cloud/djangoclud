@@ -19,8 +19,9 @@ def signup(request):
 def insert(request):
     if request.method == 'POST':
         name = request.POST['name']
+        email = request.POST['email']
         age = request.POST['age']
         gender = request.POST['gender']
-        Student = Student(name=name, age=age, gender=gender)
-        Student.save()
+        student = Student(name=name, email=email, age=age, gender=gender)
+        student.save()
         return redirect('index')    
