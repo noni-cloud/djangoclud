@@ -1,75 +1,156 @@
 <!DOCTYPE html>
 <html lang="en">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-GLhlTQ8iRABdZLl6O3oVMWSktQOp6b7In1Zl3/Jr59b6EGGoI1aFkw7cmDA6j6gD" crossorigin="anonymous">
-
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Login - Emobilis Student Management</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-GLhlTQ8iRABdZLl6O3oVMWSktQOp6b7In1Zl3/Jr59b6EGGoI1aFkw7cmDA6j6gD" crossorigin="anonymous">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .navbar {
+            background-color: rgba(0, 0, 0, 0.8) !important;
+        }
+        .card {
+            border: none;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.95);
+        }
+        .btn-primary {
+            background-color: #667eea;
+            border-color: #667eea;
+        }
+        .btn-primary:hover {
+            background-color: #5a67d8;
+            border-color: #5a67d8;
+        }
+        .form-control:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+        }
+        .footer {
+            background-color: rgba(0, 0, 0, 0.8);
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: auto;
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.8s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .auth-tabs .nav-link {
+            border: none;
+            color: #6c757d;
+            font-weight: 500;
+        }
+        .auth-tabs .nav-link.active {
+            background-color: #667eea;
+            color: white;
+            border-radius: 10px 10px 0 0;
+        }
+        .tab-content {
+            border: 1px solid #dee2e6;
+            border-top: none;
+            border-radius: 0 0 15px 15px;
+            padding: 30px;
+        }
+    </style>
 </head>
-<body style="background-color:cyan">
-    <nav class="navbar navbar-expand-lg bg-body-tertiary">
-        <div class="container-md">
-          <a class="navbar-brand" href="/">CRUD Application</a>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-graduation-cap me-2"></i>
+                Emobilis Student Management
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/"><i class="fas fa-home me-1"></i>Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#"><i class="fas fa-sign-in-alt me-1"></i>Login</a>
+                    </li>
+                </ul>
+            </div>
         </div>
-      </nav>
-    <div class="container mt-5">
-    <div class="row text-center" style="padding-left:200px; padding-top:100px"> <br>
-        <div class="col-md-4" style="background-color:blue">
-            <h2>Login Here</h2>
-            <br>
+    </nav>
 
-            <form action="/login" method="post">{% csrf_token %}
-
-                <div class="form-group">
-                    <input type="text" class="form-control" placeholder="username" name="username" required>
+    <div class="container flex-grow-1 d-flex align-items-center justify-content-center py-5">
+        <div class="row justify-content-center w-100">
+            <div class="col-lg-6 col-md-8">
+                <div class="card animate-fade-in">
+                    <div class="card-header bg-primary text-white text-center border-0">
+                        <h3 class="card-title mb-0"><i class="fas fa-user-circle me-2"></i>Authentication</h3>
+                    </div>
+                    <div class="card-body p-0">
+                        <ul class="nav nav-tabs auth-tabs" id="authTab" role="tablist">
+                            <li class="nav-item flex-fill" role="presentation">
+                                <button class="nav-link active w-100" id="login-tab" data-bs-toggle="tab" data-bs-target="#login" type="button" role="tab" aria-controls="login" aria-selected="true">
+                                    <i class="fas fa-sign-in-alt me-1"></i>Login
+                                </button>
+                            </li>
+                            <li class="nav-item flex-fill" role="presentation">
+                                <button class="nav-link w-100" id="register-tab" data-bs-toggle="tab" data-bs-target="#register" type="button" role="tab" aria-controls="register" aria-selected="false">
+                                    <i class="fas fa-user-plus me-1"></i>Register
+                                </button>
+                            </li>
+                        </ul>
+                        <div class="tab-content" id="authTabContent">
+                            <div class="tab-pane fade show active" id="login" role="tabpanel" aria-labelledby="login-tab">
+                                <form action="/login" method="post">
+                                    {% csrf_token %}
+                                    <div class="mb-3">
+                                        <label for="loginUsername" class="form-label"><i class="fas fa-user me-1"></i>Username</label>
+                                        <input type="text" class="form-control" id="loginUsername" placeholder="Enter your username" name="username" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="loginPassword" class="form-label"><i class="fas fa-lock me-1"></i>Password</label>
+                                        <input type="password" class="form-control" id="loginPassword" placeholder="Enter your password" name="password" required>
+                                    </div>
+                                    <div class="d-grid">
+                                        <button class="btn btn-primary btn-lg" type="submit">
+                                            <i class="fas fa-sign-in-alt me-2"></i>Login
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                            <div class="tab-pane fade" id="register" role="tabpanel" aria-labelledby="register-tab">
+                                <div class="text-center mb-3">
+                                    <p class="text-muted">Don't have an account? Register here!</p>
+                                    <a href="/signup" class="btn btn-outline-primary">
+                                        <i class="fas fa-user-plus me-2"></i>Go to Registration
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-
-                <div class="form-group">
-                    <input type="text" class="form-control  mt-2" placeholder="password" name="password" required>
-                </div>
-
-
-                <div class="d-grid gap-2">
-
-                    <button class="btn btn-success mt-2" type="submit">Login</button>
-                </div>
-
-
-
-            </form>
-        </div>
-
-        <div style="background-color:white;" class="col-md-4">
-            <h2>Register Here</h2>
-            <br>
-
-            <form>
-
-                <div class="form-group">
-                    <input type="text" class="form-control" placeholder="username">
-                </div>
-
-                <div class="form-group">
-                    <input type="text" class="form-control  mt-2" placeholder="password" >
-                </div>
-
-
-                <div class="d-grid gap-2">
-
-                    <a class="btn btn-success mt-2" href="signup">Register</a>
-                    <br>
-                </div>
-
-
-
-            </form>
+            </div>
         </div>
     </div>
-</div>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js" integrity="sha384-w76AqPfDkMBDXo30jS1Sgez6pr3x5MlQ1ZAGC+nuZB+EYdgRZgiwxhTBTkF7CXvN" crossorigin="anonymous"></script>
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Emobilis Student Management System. All rights reserved.</p>
+            <p>Built with <i class="fas fa-heart text-danger"></i> using Django and Bootstrap</p>
+        </div>
+    </footer>
 
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js" integrity="sha384-w76AqPfDkMBDXo30jS1Sgez6pr3x5MlQ1ZAGC+nuZB+EYdgRZgiwxhTBTkF7CXvN" crossorigin="anonymous"></script>
 </body>
 </html>

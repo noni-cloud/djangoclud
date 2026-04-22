@@ -1,63 +1,132 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-GLhlTQ8iRABdZLl6O3oVMWSktQOp6b7In1Zl3/Jr59b6EGGoI1aFkw7cmDA6j6gD" crossorigin="anonymous">
-  <head>
+<head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Emobilis</title>
-  </head>
-  <body>
-    <nav class="navbar navbar-expand-lg bg-body-tertiary">
-        <div class="container-md">
-          <a class="navbar-brand" href="/">CRUD</a>
-        </div>
-      </nav>
-
-
-      <div class="container mt-5">
-
-        <div class="row">
-            <div class="col-md-4">
-                <h2>Update Data</h2>
-                <br>
-
-                <form action="/update/{{d.id}}" method="post">{% csrf_token %}
-
-                    <div class="form-group">
-                        <input type="text" class="form-control" placeholder="Name" name="name" value="{{d.name}}" required>
-                    </div>
-
-                    <div class="form-group">
-                        <input type="email" class="form-control  mt-2" placeholder="Email" name="email" value="{{d.email}}" required>
-                    </div>
-
-                    <div class="form-group">
-                        <input type="number" class="form-control  mt-2" placeholder="Age" name="age" value="{{d.age}}" required>
-
-                    </div>
-
-
-                    <div class="form-group mt-2">
-                        <select id="gender" name="gender" class="form-control" required>
-                            <option selected>{{d.gender}}</option>
-                            <option value="male">Male</option>
-                            <option value="female">Female</option>
-                        </select>
-                    </div>
-
-                    <div class="d-grid gap-2">
-
-                        <button class="btn btn-success mt-2" type="submit">Update</button>
-                    </div>
-
-
-
-                </form>
+    <title>Edit Student - Emobilis Student Management</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-GLhlTQ8iRABdZLl6O3oVMWSktQOp6b7In1Zl3/Jr59b6EGGoI1aFkw7cmDA6j6gD" crossorigin="anonymous">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .navbar {
+            background-color: rgba(0, 0, 0, 0.8) !important;
+        }
+        .card {
+            border: none;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.95);
+        }
+        .btn-primary {
+            background-color: #667eea;
+            border-color: #667eea;
+        }
+        .btn-primary:hover {
+            background-color: #5a67d8;
+            border-color: #5a67d8;
+        }
+        .form-control:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+        }
+        .footer {
+            background-color: rgba(0, 0, 0, 0.8);
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: auto;
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.8s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-graduation-cap me-2"></i>
+                Emobilis Student Management
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/"><i class="fas fa-home me-1"></i>Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#"><i class="fas fa-edit me-1"></i>Edit Student</a>
+                    </li>
+                </ul>
             </div>
         </div>
+    </nav>
 
-      </div>
+    <div class="container flex-grow-1 d-flex align-items-center justify-content-center py-5">
+        <div class="row justify-content-center w-100">
+            <div class="col-lg-6 col-md-8">
+                <div class="card animate-fade-in">
+                    <div class="card-header bg-primary text-white text-center">
+                        <h4 class="card-title mb-0"><i class="fas fa-user-edit me-2"></i>Edit Student Information</h4>
+                    </div>
+                    <div class="card-body p-4">
+                        <form action="{% url 'update' d.id %}" method="post">
+                            {% csrf_token %}
+                            <div class="mb-3">
+                                <label for="name" class="form-label"><i class="fas fa-user me-1"></i>Name</label>
+                                <input type="text" class="form-control" id="name" placeholder="Enter full name" name="name" value="{{d.name}}" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="email" class="form-label"><i class="fas fa-envelope me-1"></i>Email</label>
+                                <input type="email" class="form-control" id="email" placeholder="Enter email address" name="email" value="{{d.email}}" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="age" class="form-label"><i class="fas fa-birthday-cake me-1"></i>Age</label>
+                                <input type="number" class="form-control" id="age" placeholder="Enter age" name="age" value="{{d.age}}" required min="1" max="120">
+                            </div>
+                            <div class="mb-4">
+                                <label for="gender" class="form-label"><i class="fas fa-venus-mars me-1"></i>Gender</label>
+                                <select id="gender" name="gender" class="form-select" required>
+                                    <option value="{{d.gender}}" selected>{{d.gender|title}}</option>
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div class="d-grid gap-2">
+                                <button class="btn btn-success btn-lg" type="submit">
+                                    <i class="fas fa-save me-2"></i>Update Student
+                                </button>
+                                <a href="/" class="btn btn-secondary btn-lg">
+                                    <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js" integrity="sha384-w76AqPfDkMBDXo30jS1Sgez6pr3x5MlQ1ZAGC+nuZB+EYdgRZgiwxhTBTkF7CXvN" crossorigin="anonymous"></script>
-  </body>
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Emobilis Student Management System. All rights reserved.</p>
+            <p>Built with <i class="fas fa-heart text-danger"></i> using Django and Bootstrap</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js" integrity="sha384-w76AqPfDkMBDXo30jS1Sgez6pr3x5MlQ1ZAGC+nuZB+EYdgRZgiwxhTBTkF7CXvN" crossorigin="anonymous"></script>
+</body>
 </html>
